@@ -239,8 +239,9 @@ def load_image_enc(name: str,
 
 def load_image_dec(name, device):
     if name == 'stable-unclip-small':
+        # Stability AI removed the SD 2.x repos from the Hub; diffusers' docs now point to the sd2-community mirror.
         pipe = DiffusionPipeline.from_pretrained(
-            "stabilityai/stable-diffusion-2-1-unclip-small", torch_dtype=torch.float16, local_files_only=True
+            "sd2-community/stable-diffusion-2-1-unclip-small", torch_dtype=torch.float16
         ).to(device)
         pipe.set_progress_bar_config(disable=True)
         mean_pt, std_pt = load_mean_std(
@@ -332,7 +333,7 @@ def load_audio_dec(name: str, device: torch.device):
     if name == 'audioldm-m-full':
         repo_id = "cvssp/audioldm-m-full"
         model = AudioLDMPipeline.from_pretrained(
-            repo_id, torch_dtype=torch.float16, local_files_only=True).to(device)
+            repo_id, torch_dtype=torch.float16).to(device)
         model.set_progress_bar_config(disable=True)
 
         audio_ae = LightWeightAE(
